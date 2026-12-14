@@ -25,18 +25,18 @@
 <!-- sync:stats -->
 | 內容 | 數量 |
 |---|---|
-| 路線 | 3（前端 90 課；後端 127 課；AI 35 課） |
+| 路線 | 3（前端 90 課；後端 127 課；AI 51 課） |
 | 前端的領域 | 9（瀏覽器與網頁怎麼運作；HTML 與 CSS 版面；JavaScript 與 TypeScript；元件與框架；UI 元件詞彙；呼叫後端；建置與部署；品質；用 AI 寫前端） |
 | 後端的領域 | 9（語言與工程實踐；網路、HTTP 與 API 設計；資料儲存；驗證與授權；資安；容器與部署；CI/CD 與交付；演算法與系統設計；DevOps 與基礎建設） |
-| AI的領域 | 2（AI 時代的開發與 Agent 安全；知識系統） |
-| 技能（課） | 252，每課有重點卡（摘要、重點、自我檢核、官方文件）與**深入內容**（從一個具體問題開始 → 運作原理 → 實際程式 → 常見錯誤與錯誤訊息 → 動手；範例可一鍵在 Playground 執行） |
-| 互動實驗室 | 53，依領域列在下方 |
-| 程式題 | 283（Python 128 / SQL 38 / config 30 / JS 23 / HTML 15 / CSS 13 / Vue 36），含實作路線的 35 道驗收題；解答全部經真實執行環境驗證 |
-| 選擇題 | 756（每課 3 題，含程式碼判讀與情境題） |
-| 設計情境 | 39（API 設計 8；資料與身分 4；高流量 7；維運與基礎建設 7；AI 與 Agent 安全 5；畫面與互動 3；資料與狀態 3；建置與上線 2） |
+| AI的領域 | 4（AI 時代的開發與 Agent 安全；知識系統；機器學習；深度學習） |
+| 技能（課） | 268，每課有重點卡（摘要、重點、自我檢核、官方文件）與**深入內容**（從一個具體問題開始 → 運作原理 → 實際程式 → 常見錯誤與錯誤訊息 → 動手；範例可一鍵在 Playground 執行） |
+| 互動實驗室 | 55，依領域列在下方 |
+| 程式題 | 290（Python 135 / SQL 38 / config 30 / JS 23 / HTML 15 / CSS 13 / Vue 36），含實作路線的 35 道驗收題；解答全部經真實執行環境驗證 |
+| 選擇題 | 804（每課 3 題，含程式碼判讀與情境題） |
+| 設計情境 | 40（API 設計 8；資料與身分 4；高流量 7；維運與基礎建設 7；AI 與 Agent 安全 5；預測模型 1；畫面與互動 3；資料與狀態 3；建置與上線 2） |
 | 前端的實作路線 | 從零做完一個門診掛號前端：7 個階段，每階段有說明與在瀏覽器裡跑的驗收題 |
 | 後端的實作路線 | 從零做完一個門診掛號後端：10 個階段，每階段有說明與在瀏覽器裡跑的驗收題 |
-| 課綱 | `docs/CURRICULUM.md`（後端與 AI）：獨立盤點的技能樹、16 週主線課綱（含實作路線對照）、第 17–22 週延伸課綱、10 週的 Docker 到 Kubernetes 專題、驗收設計；`docs/CURRICULUM-frontend.md`（前端） |
+| 課綱 | `docs/CURRICULUM.md`（後端與 AI）：獨立盤點的技能樹、16 週主線課綱（含實作路線對照）、第 17–30 週延伸課綱、10 週的 Docker 到 Kubernetes 專題、驗收設計；`docs/CURRICULUM-frontend.md`（前端） |
 <!-- /sync:stats -->
 
 ## 內容總覽
@@ -44,7 +44,7 @@
 後端以 Python 與 PostgreSQL 為主，MongoDB、Redis 作對照；AI 路線的範例也用 Python；前端以 Vue 3 為主，React 作對照。
 
 <!-- sync:route -->
-### 建議學習路線（3 條、共 85 站）
+### 建議學習路線（3 條、共 101 站）
 
 各路線首頁路線圖的站點。★ 表示附互動實驗室。站點定義在 `src/content/roadmap.js` 的 `PATHS`（`label` 是地圖上的短站名，`note` 是下表的「內容」）。
 
@@ -131,7 +131,7 @@
 | 23 | 可重跑的批次管線：增量、冪等、回補 | DevOps 與基礎建設 | 增量、冪等、回補：重跑不會重複寫入。 |
 | 24 | 測試品質：覆蓋率、假綠燈與突變測試★ | 語言與工程實踐 | 用突變測試檢查測試有沒有驗到東西。 |
 
-#### AI（12 站）
+#### AI（28 站）
 
 | 站 | 課 | 領域 | 內容 |
 |---|---|---|---|
@@ -147,10 +147,26 @@
 | 10 | Tool Poisoning 與 rug pull★ | AI 時代的開發與 Agent 安全 | 工具描述被下毒與 rug pull 的防法。 |
 | 11 | RAG 怎麼運作，以及它的限制★ | 知識系統：從 RAG 到 LLM Wiki | RAG 怎麼運作，限制在哪裡。 |
 | 12 | Semantic Layer：讓 agent 查資料不用猜欄位★ | 知識系統：從 RAG 到 LLM Wiki | agent 用定義好的指標查資料，不猜欄位。 |
+| 13 | 預測時刻、標籤與基準 | 機器學習 | 為同一批訂單各定義分類與回歸目標。 |
+| 14 | 時間切分、群組與資料洩漏 | 機器學習 | 對兩張跨日更新的訂單重播一次週一訓練。 |
+| 15 | 配送時數的回歸與 MAE | 機器學習 | 用三筆配送量出模型比中位數少錯幾小時。 |
+| 16 | 分類門檻與混淆矩陣★ | 機器學習 | 用同一組分數替白班與夜班各排一份名單。 |
+| 17 | 缺值補齊、類別編碼與前處理 | 機器學習 | 重播一張缺距離的渡輪單，記錄模型收到的向量。 |
+| 18 | 線性分類器與淺層決策樹 | 機器學習 | 為同一筆渡輪訂單分別寫出兩種模型的分數來源。 |
+| 19 | 過擬合、時間驗證與選模 | 機器學習 | 替深度 1、3、8 選一個可交付的版本。 |
+| 20 | 配送站分群與特徵尺度 | 機器學習 | 將四站分兩群並為調度員解釋哪兩站移動。 |
+| 21 | 張量形狀與前向傳播 | 深度學習 | 畫出三筆訂單、兩個輸入和四個輸出的層。 |
+| 22 | 損失、梯度與反向傳播 | 深度學習 | 驗算單一權重的反向傳播結果，找出漏乘輸入的錯誤。 |
+| 23 | 從 XOR 到多層感知器 | 深度學習 | 用兩個隱藏單元實現 XOR，逐筆解釋兩個負例。 |
+| 24 | Mini-batch、學習率與早停★ | 深度學習 | 切換三個學習率，找出驗證資料上應保留的 epoch。 |
+| 25 | CNN 的局部視窗與共享權重 | 深度學習 | 為兩張黑白貼紙各畫一列卷積輸出，標出哪側是亮邊。 |
+| 26 | Embedding、注意力與序列遮罩 | 深度學習 | 為第二詞計算一列注意力，對照無遮罩與因果遮罩。 |
+| 27 | 預訓練、凍結特徵與微調 | 深度學習 | 根據人工紀錄，在成本上限二單位與四單位時各選一次。 |
+| 28 | 推論一致性、漂移與模型交付 | 深度學習 | 寫一份接班者能執行的模型交付與回退紀錄。 |
 <!-- /sync:route -->
 
 <!-- sync:lessons -->
-### 技能課程（20 領域、252 課）
+### 技能課程（22 領域、268 課）
 
 每課有重點卡（摘要、範例技術、重點、自我檢核清單、官方文件連結）與深入內容。★ 表示附互動實驗室。
 
@@ -183,16 +199,18 @@
 | 08. 演算法與系統設計 | Big-O 與後端常見複雜度★；後端常用資料結構；限流演算法★；LRU 與快取淘汰；並發問題（race condition 與死結）；訊息佇列與背景工作；事件驅動系統的一致性；排程工作（cron、重複執行與遺漏）；效能量測與壓測（p95、飽和點、找瓶頸）★；擴展（無狀態、負載平衡、讀寫分離）；分散式基礎（CAP、一致性與時間）；系統設計思考框架；舊系統整合與逐步替換 |
 | 09. DevOps 與基礎建設 | DevOps 會議在講什麼（詞彙對照）；網路通不通（從 DNS 到防火牆）★；HTTPS 憑證（要買哪種、怎麼續）★；硬體資源與容量規劃★；FinOps（雲端與 AI 工具的計費結構）★；GitLab CI/CD 實戰；導入 Kubernetes 前要準備什麼★；Kubernetes 實作（把服務寫成 manifest）；Kubernetes 實作（設定、探針與資源）；Kubernetes 網路（Pod IP、Service 與連進叢集）；Kubernetes NetworkPolicy（先全擋，再逐條放行）★；Kubernetes 連到叢集外的舊系統（SNAT 與防火牆放行）；Kubernetes 儲存（PV、PVC 與 StorageClass）；Kubernetes 有狀態服務（StatefulSet、儲存選型與備份）；Kubernetes 排錯（Pending、CrashLoopBackOff、連不到）★；Helm、Kustomize 與 GitOps；Kubernetes 權限（RBAC、Role 與 RoleBinding）；Kubernetes 身分（OIDC、ServiceAccount 與 CI 部署帳號）；Kubernetes 多租戶（namespace、配額、Pod Security 與稽核日誌）；Kubernetes 叢集維運（發行版與升級）；Kubernetes 節點維護與備份（drain、PDB、etcd 快照與憑證）；地端、雲端還是混合雲；數據中台之前（資料治理）；可重跑的批次管線（增量、冪等、回補）；維度模型（事實表、維度表與緩慢變動維度）；SLI、SLO 與錯誤預算★；事故處理、on-call 與 postmortem；AIOps（讓 agent 調查告警但不亂動）；受監管環境的變更管理 |
 
-#### AI（2 領域、35 課）
+#### AI（4 領域、51 課）
 
 | 領域 | 課程 |
 |---|---|
 | 01. AI 時代的開發與 Agent 安全 | ADR（把架構決策寫下來）；把需求拆成垂直切片；規範要變成測試（AI 協作下的 TDD）；驗收設計（驗收條件與獨立驗收）；AI 改程式的品質閘門；架構測試（用測試守住分層與相依）；Harness Engineering（評測集、重試與多數決）★；把 agent 當軟體交付（版本、評測與跨模型 CI/CD）；Skill 與 MCP 是什麼；專案規範檔與 context（模型看得到什麼）；Skill 的發布與版本（內部 registry 與更新通知）；多 agent 協作（分支與工作區隔離）；後端怎麼呼叫模型（串流、結構化輸出、重試與成本）；Agent 的執行迴圈（工具呼叫、狀態機、預算與中斷）★；Agent 的記憶（要記什麼、存哪裡、怎麼忘）；Agent 協定地圖（MCP、A2A、ACP、WebMCP 與 x402）；沒有瀏覽器或沒有使用者的授權（Device Code、PKCE、Client Credentials）★；MCP 的授權（OAuth、受保護資源與 JWKS）；MCP Gateway（集中管理憑證與上架）；AI Gateway（模型路由、金鑰集中、用量與成本）；地端模型（自架推論與依敏感度分流）；集中式身分閘道（多個工具共用一套登入）；CLI 與 Agent 的 token 存哪裡；金鑰的範圍與壽命；OWASP MCP Top 10；AI 應用的威脅建模（OWASP LLM Top 10 與 MITRE ATLAS）；Tool Poisoning 與 rug pull★；Credential 隔離與執行邊界；行為層的供應鏈管理 |
 | 02. 知識系統：從 RAG 到 LLM Wiki | RAG 怎麼運作，以及它的限制★；LLM Wiki（讓模型維護一份 markdown 知識庫）；知識圖譜（wikilink、反向連結與 GraphRAG）★；RAG、LLM Wiki、知識圖譜怎麼選；Semantic Layer（讓 agent 查資料不用猜欄位）★；原始資料下毒與間接提示注入 |
+| 03. 機器學習 | 預測時刻、標籤與基準；時間切分、群組與資料洩漏；配送時數的回歸與 MAE；分類門檻與混淆矩陣★；缺值補齊、類別編碼與前處理；線性分類器與淺層決策樹；過擬合、時間驗證與選模；配送站分群與特徵尺度 |
+| 04. 深度學習 | 張量形狀與前向傳播；損失、梯度與反向傳播；從 XOR 到多層感知器；Mini-batch、學習率與早停★；CNN 的局部視窗與共享權重；Embedding、注意力與序列遮罩；預訓練、凍結特徵與微調；推論一致性、漂移與模型交付 |
 <!-- /sync:lessons -->
 
 <!-- sync:labs -->
-### 互動實驗室（53 個）
+### 互動實驗室（55 個）
 
 依路線與領域列出：
 
@@ -215,10 +233,12 @@
 - **後端｜DevOps 與基礎建設**：網路壞在哪一層；憑證鏈驗證；容量估算；Deployment 與滾動更新；SLO 與錯誤預算；Agent 工作流一個月花多少；Kubernetes 排錯；NetworkPolicy 放行或擋下
 - **AI｜AI 時代的開發與 Agent 安全**：三種授權流程；Tool Poisoning；同一個 Prompt 跑 N 次；Agent 的執行迴圈
 - **AI｜知識系統：從 RAG 到 LLM Wiki**：RAG 的切段與檢索；猜欄位 vs 用定義好的指標；wikilink 長成知識圖譜
+- **AI｜機器學習**：門檻與混淆矩陣
+- **AI｜深度學習**：學習率與驗證曲線
 <!-- /sync:labs -->
 
 <!-- sync:scenarios -->
-### 設計情境（39 個）
+### 設計情境（40 個）
 
 每個情境包含背景與限制、模擬器、取捨表、決策題與落地程式碼。
 
@@ -227,6 +247,7 @@
 - **高流量（7）**：從 100 到 10 萬 QPS；秒殺：1,000 人搶 100 件；流量暴衝時的削峰與背壓；資料庫撐不住了：連線池、讀寫分離、分片；快取到期的瞬間：雪崩與擊穿；一則貼文要通知 10 萬個追蹤者；事件和資料庫不同步
 - **維運與基礎建設（7）**：地端、雲端還是混合；數據中台之前；含 schema 變更的週末上線；掛號 API 尖峰事故；讓 agent 調查告警；舊排班與掛號系統的替換；第一個搬上 K8s 的服務
 - **AI 與 Agent 安全（5）**：Agent 接上內部工具；CLI、Agent 與服務的統一身分；從一個容器到正式資料庫；LLM 應用的防線放哪幾層；模型放雲端、地端還是分流
+- **預測模型（1）**：延遲預警用淺樹或 MLP
 - **畫面與互動（3）**：掛號表單的驗證放哪裡；一萬列的看診紀錄表格；元件自己做、用元件庫，還是 headless
 - **資料與狀態（3）**：門診系統的狀態放哪裡；預約清單的資料怎麼抓；報到看板的即時更新
 - **建置與上線（2）**：公開頁與登入後的頁面：CSR、SSR 還是 SSG；多環境的設定放哪裡
@@ -259,12 +280,12 @@
 <!-- sync:practice -->
 ### 練習題
 
-- **程式題 283 道**（Python 128、SQL 38、config 30、JavaScript 23、HTML 15、CSS 13、Vue 36）：在瀏覽器裡執行並跑測試：SQL 跑 PGlite、Python 跑 Pyodide、JS 跑 Web Worker；config 題（Dockerfile、compose、nginx、Kubernetes manifest、`.gitlab-ci.yml`、GitHub Actions）由 JS 檢查器逐條驗證；HTML、CSS、Vue 題在沙箱 iframe 裡執行（自架的 Vue 3.5.45、Pinia 4.1.0、Vue Router 5.5.1，import `element-plus` 的題目另外載入 Element Plus 2.14.8，標了 `tailwind` 的題目另外載入 Tailwind CSS 4.3.5（`@tailwindcss/browser`）；`fetch` 由假的門診 API 回應），測試透過 DOM 檢查畫面與行為，CSS 題在 390、768、1280 等寬度下各檢查一次。
-- **選擇題 756 道**：每課 3 題，含程式碼判讀與情境題。
+- **程式題 290 道**（Python 135、SQL 38、config 30、JavaScript 23、HTML 15、CSS 13、Vue 36）：在瀏覽器裡執行並跑測試：SQL 跑 PGlite、Python 跑 Pyodide、JS 跑 Web Worker；config 題（Dockerfile、compose、nginx、Kubernetes manifest、`.gitlab-ci.yml`、GitHub Actions）由 JS 檢查器逐條驗證；HTML、CSS、Vue 題在沙箱 iframe 裡執行（自架的 Vue 3.5.45、Pinia 4.1.0、Vue Router 5.5.1，import `element-plus` 的題目另外載入 Element Plus 2.14.8，標了 `tailwind` 的題目另外載入 Tailwind CSS 4.3.5（`@tailwindcss/browser`）；`fetch` 由假的門診 API 回應），測試透過 DOM 檢查畫面與行為，CSS 題在 390、768、1280 等寬度下各檢查一次。
+- **選擇題 804 道**：每課 3 題，含程式碼判讀與情境題。
 - **複習頁** `#/review`：跨課混合抽 10 或 20 題，範圍可選全部、讀過的課、指定領域或上次答錯的題；交卷後列出各領域答對率，每題附回到該課的連結，可以只重做答錯的。錯題與成績只存在瀏覽器，不同步到帳號。
 <!-- /sync:practice -->
 
-### 課綱（16 週主線、6 週延伸、10 週 K8s 專題）
+### 課綱（16 週主線、14 週延伸、10 週 K8s 專題）
 
 | 週 | 主題 |
 |---|---|
@@ -275,8 +296,10 @@
 | 14–16 | 可觀測性、資料庫維運與備份、演算法補強、擴展與壓測、分散式基礎、系統設計 → 里程碑 M3 |
 | 17–19（延伸） | 網路排查、HTTPS 憑證、容量規劃、資安維運、GitLab CI/CD、導入 K8s 與 K8s 實作、地端與雲端、變更管理、資料治理、資料管線與維度模型、SLO、事故處理 |
 | 20–22（延伸） | AI 時代的團隊開發、專案規範檔與模型呼叫、Agent 的身分授權與資安、地端模型、從 RAG 到 LLM Wiki |
+| 23–26（延伸） | 機器學習：依時間切分物流訂單，比較回歸基準、分類門檻、線性模型與淺樹，檢查分群尺度 |
+| 27–30（延伸） | 深度學習：張量與梯度、MLP 訓練、卷積、注意力、微調與推論重播；跨課作業以每日名額驗收四種模型 |
 
-三個里程碑都以門診掛號服務為題，和實作路線同一個專案：M1 對應階段 1–3、M2 對應階段 4–6、M3 對應階段 7–8，階段 9、10 在延伸課綱；第 3、8 週的 SQL 練習另外用站上的電商範例庫。技能樹涵蓋本站 11 個領域。
+三個里程碑都以門診掛號服務為題，和實作路線同一個專案：M1 對應階段 1–3、M2 對應階段 4–6、M3 對應階段 7–8，階段 9、10 在延伸課綱；第 3、8 週的 SQL 練習另外用站上的電商範例庫。後端與 AI 的技能樹涵蓋本站 13 個領域。
 
 第四節「Docker 到 Kubernetes 專題」是給準備導入 K8s 的團隊用的 10 週順序（K1–K10）：前 3 週補容器、前端與 nginx、映像倉庫，後 7 週在本機 kind 叢集上從部署、排錯、網路、儲存、權限做到維運，每週有動手作業與驗收標準，可以直接排成讀書會。
 
@@ -330,8 +353,8 @@
 src/
   content/         內容（純資料，改這裡不用碰元件）
     tracks.js        路線定義（前端、後端、AI）：名稱、說明、課綱檔、精選實驗室；站名與 repo 網址（SITE）
-    roadmap.js       領域索引、每條路線的學習路線 PATHS（85 站）與關鍵字 KEYWORDS、查詢 helper（domainsOf、stationsOf、displayNo…）
-    dN-<id>.js       每個領域一檔的「索引」，track 決定所屬路線；檔名用全站唯一的 no（後端 1–9、AI 10–11、前端 21–29），畫面上顯示路線內的順序。skills[] 各有 id / title / en / level / summary / example / keywords / lab / related（跟著主 chunk）
+    roadmap.js       領域索引、每條路線的學習路線 PATHS（101 站）與關鍵字 KEYWORDS、查詢 helper（domainsOf、stationsOf、displayNo…）
+    dN-<id>.js       每個領域一檔的「索引」，track 決定所屬路線；檔名用全站唯一的 no（後端 1–9、AI 10–11 與 41–42、前端 21–29），畫面上顯示路線內的順序。skills[] 各有 id / title / en / level / summary / example / keywords / lab / related（跟著主 chunk）
     body/dN-<id>.js  每個領域一檔的「內文」：以技能 id 為 key 的 points / checklist / refs / map（技能頁才懶載入，每領域一個 chunk）
     deep/<skill-id>.md   每課的深入內容（markdown，技能頁逐課懶載入；格式見 docs/CONTRIBUTING-lessons.md）
     project/         實作路線：stages.js（階段定義）、<stage-id>.md（各階段說明，懶載入）
@@ -390,7 +413,7 @@ node e2e/ui-playground.mjs       # Playground：鍵盤操作（分頁、範例�
 npm run e2e:verify               # 每道程式題：解答通過、起始碼不通過
 npm run e2e:deep                 # 深入內容的每個 run 區塊都能執行（ONLY=transactions 只驗指定的課）
 npm run e2e:ui                   # 首頁路線圖（2／3／4／6 欄：站序、文字不重疊、線不穿過字）；練習題、選擇題、設計情境的 UI 流程；路由懶載入；實驗室動畫在捲出畫面 / 分頁隱藏時暫停
-npm run e2e:labs                 # 92 個實驗室與情境模擬器：每個控制項都動過（Seg / Toggle / Slider / Stepper / 按鈕），無錯誤、畫面有反應、無溢出
+npm run e2e:labs                 # 95 個實驗室與情境模擬器：每個控制項都動過（Seg / Toggle / Slider / Stepper / 按鈕），無錯誤、畫面有反應、無溢出
 npm run e2e:sweep                # 全站每個路由 × 亮/暗/手機：無錯誤、無橫向溢出
 npm run e2e:mobile               # 390px 逐頁（每一課、情境、實驗室、題目、實作路線）：頁面不能橫向捲動、內容不能被裁切、不留需要左右滑的區塊
 npm run e2e:frame                # 前端沙箱 iframe 的自我測試：隔離、無窮迴圈、Console 與 Vue warn、假 API、viewport、表單、偽造訊息、Pinia 與 Vue Router 的懶載入、iframe 換頁、守衛的無窮導向、390px 預覽（BROWSERS=chromium,firefox,webkit 換瀏覽器）

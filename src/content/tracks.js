@@ -29,10 +29,10 @@ export const TRACKS = [
   },
   {
     id: 'ai', title: 'AI', en: 'ARTIFICIAL INTELLIGENCE', color: 'violet', sticker: 'violet', mapRequired: false,
-    tagline: 'AI 協作的開發流程、呼叫模型、Agent 與 MCP 的授權與資安、RAG 與知識系統。',
-    lede: '讓 AI 寫程式、呼叫模型、跑 agent 時，要先講清楚的規範、要量的指標、要守的邊界。',
+    tagline: 'AI 協作的開發流程、呼叫模型、Agent 與 MCP 的授權與資安、RAG、機器學習與深度學習。',
+    lede: '從模型呼叫、Agent 與檢索，到用訂單訓練模型、依驗證結果決定派工名單。',
     curriculum: 'docs/CURRICULUM.md',
-    featuredLabs: ['HarnessLab', 'AgentLoopLab', 'DeviceCodeLab', 'ToolPoisoningLab', 'ChunkingLab', 'SemanticLayerLab'],
+    featuredLabs: ['HarnessLab', 'AgentLoopLab', 'DeviceCodeLab', 'ToolPoisoningLab', 'ChunkingLab', 'SemanticLayerLab', 'DelayThresholdLab', 'LearningRateLab'],
   },
 ]
 

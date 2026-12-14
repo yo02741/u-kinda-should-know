@@ -76,10 +76,14 @@ t('submit disabled before answering', await page.$eval('.rv-quiz .btn.submit', (
   const [s4, s5] = [await p4.$eval('.rv-quiz', (e) => e.dataset.seed), await p5.$eval('.rv-quiz', (e) => e.dataset.seed)]
   t('no seed in URL → random seed each visit', /^\d+$/.test(s4) && s4 !== s5, `${s4} vs ${s5}`)
   await p4.context().close(); await p5.context().close()
-  // ?track= 只抽那條路線：AI 路線兩個領域
+  // ?track= 的領域數與實際題目都要限於所選路線。
   const p6 = await open('#/review?track=ai&seed=42')
-  t('?track=ai limits the pool to the AI domains', (await p6.textContent('.rv-scope:has(input[value="all"])')).includes('2 個領域'), await p6.textContent('.rv-scope:has(input[value="all"])'))
+  const aiDomains = DOMAINS.filter((d) => d.track === 'ai')
+  const scope = await p6.textContent('.rv-scope:has(input[value="all"])')
+  t('?track=ai shows the AI domain count', scope.endsWith(`${aiDomains.length} 個領域`), scope)
   t('track filter marks AI', await p6.$eval('.track-filter .chip.on', (a) => a.textContent) === 'AI')
+  const aiDraw = await start(p6)
+  t('?track=ai draws only AI questions', aiDraw.length > 0 && aiDraw.every((id) => aiDomains.some((d) => d.id === domainOf(id.split('#')[0]))))
   await p6.context().close()
 }
 

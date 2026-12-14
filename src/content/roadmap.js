@@ -23,12 +23,14 @@ import algo from './d8-algo.js'
 import devops from './d9-devops.js'
 import ai from './d10-ai.js'
 import knowledge from './d11-knowledge.js'
+import machineLearning from './d41-machine-learning.js'
+import deepLearning from './d42-deep-learning.js'
 
 // ALL_DOMAINS 含還沒有任何技能的領域（撰寫中）；站上只列出已有技能的領域。順序就是路線內的顯示順序。
 export const ALL_DOMAINS = [
   browser, layout, jsTs, vue, ui, api, build, quality, feAi,
   language, web, data, auth, security, deploy, cicd, algo, devops,
-  ai, knowledge,
+  ai, knowledge, machineLearning, deepLearning,
 ]
 export const DOMAINS = ALL_DOMAINS.filter((d) => d.skills.length > 0)
 
@@ -41,7 +43,7 @@ export const KEYWORDS = {
     'Python', 'uv', 'MongoDB', 'PostgreSQL', 'nginx', 'Docker', 'docker-compose', 'SQL',
     'GitLab CI', 'GitHub Actions', 'Token', 'JWT', 'RBAC', 'ABAC', 'OAuth', 'OWASP',
   ],
-  ai: ['LLM', 'Agent', 'MCP', 'RAG', 'OAuth', 'Token', 'OWASP', 'Python'],
+  ai: ['LLM', 'Agent', 'MCP', 'RAG', 'OAuth', 'Token', 'OWASP', 'Python', '機器學習', '深度學習'],
 }
 
 /* 建議學習路線：每條路線一組。label 是地圖上的短站名（8 字以內），note 只用在 README 的路線表。 */
@@ -136,6 +138,22 @@ export const PATHS = {
     { skill: 'tool-poisoning', label: 'Tool Poisoning', note: '工具描述被下毒與 rug pull 的防法。' },
     { skill: 'rag-basics', label: 'RAG 與它的限制', note: 'RAG 怎麼運作，限制在哪裡。' },
     { skill: 'semantic-layer', label: 'Semantic Layer', note: 'agent 用定義好的指標查資料，不猜欄位。' },
+    { skill: 'ml-prediction', label: '預測任務', note: '為同一批訂單各定義分類與回歸目標。' },
+    { skill: 'ml-data-split', label: '資料切分', note: '對兩張跨日更新的訂單重播一次週一訓練。' },
+    { skill: 'ml-regression', label: '回歸誤差', note: '用三筆配送量出模型比中位數少錯幾小時。' },
+    { skill: 'ml-threshold', label: '門檻與名額', note: '用同一組分數替白班與夜班各排一份名單。' },
+    { skill: 'ml-preprocess', label: '前處理', note: '重播一張缺距離的渡輪單，記錄模型收到的向量。' },
+    { skill: 'ml-linear-tree', label: '線性與淺樹', note: '為同一筆渡輪訂單分別寫出兩種模型的分數來源。' },
+    { skill: 'ml-validation', label: '模型選擇', note: '替深度 1、3、8 選一個可交付的版本。' },
+    { skill: 'ml-clustering', label: '距離與分群', note: '將四站分兩群並為調度員解釋哪兩站移動。' },
+    { skill: 'dl-tensors', label: '張量形狀', note: '畫出三筆訂單、兩個輸入和四個輸出的層。' },
+    { skill: 'dl-gradients', label: '梯度更新', note: '驗算單一權重的反向傳播結果，找出漏乘輸入的錯誤。' },
+    { skill: 'dl-mlp', label: '非線性隱藏層', note: '用兩個隱藏單元實現 XOR，逐筆解釋兩個負例。' },
+    { skill: 'dl-training', label: '學習率與早停', note: '切換三個學習率，找出驗證資料上應保留的 epoch。' },
+    { skill: 'dl-convolution', label: '卷積核', note: '為兩張黑白貼紙各畫一列卷積輸出，標出哪側是亮邊。' },
+    { skill: 'dl-attention', label: '遮罩注意力', note: '為第二詞計算一列注意力，對照無遮罩與因果遮罩。' },
+    { skill: 'dl-transfer', label: '凍結與微調', note: '根據人工紀錄，在成本上限二單位與四單位時各選一次。' },
+    { skill: 'dl-inference', label: '模型交付', note: '寫一份接班者能執行的模型交付與回退紀錄。' },
   ],
 }
 

@@ -38,7 +38,7 @@ CI 的 `docs-sync` workflow 會補上忘記同步的 commit，部署前也會先
 ## 路線
 
 - 路線定義在 `src/content/tracks.js`（`TRACKS`：`id`、名稱、`color`、`tagline`、`lede`、`curriculum`、`featuredLabs`、`mapRequired`；`SITE` 是站名與 repo 網址）。順序就是首頁卡片與導覽列分頁的順序。
-- 每個領域檔 `src/content/dN-<id>.js` 有 `track`。`no` 全站唯一、只決定檔名（後端 1–9、AI 10–11、前端 21–29；新的 AI 素養領域從 41 起），畫面上的編號一律用 `displayNo(d)`（路線內的順序）。路線內的領域順序就是 `roadmap.js` 的 `ALL_DOMAINS` 順序。
+- 每個領域檔 `src/content/dN-<id>.js` 有 `track`。`no` 全站唯一、只決定檔名（後端 1–9、AI 10–11、41–42、前端 21–29），畫面上的編號一律用 `displayNo(d)`（路線內的順序）。路線內的領域順序就是 `roadmap.js` 的 `ALL_DOMAINS` 順序。
 - id 全站唯一：領域、技能、實驗室、情境、情境分組、程式題。路由與進度的 key 不帶路線。
 - 跨路線的相關課用技能索引的 `related: ['課 id']`（只放其他路線的課，validate 會擋同路線與不存在的 id）；反向連結由 `relatedOf()` 自動算，課頁列在「其他路線的相關課」。
 - 情境分組（`src/content/scenarios/index.js` 的 `SCENARIO_GROUPS`）有 `track`；寫成 `{ id, title, en, track, … }`，`id` 與 `title` 維持在最前面（`docs:sync` 靠它解析）。

@@ -7,6 +7,18 @@
 //   twist      需求變化（選填）：做完才展開
 export const ASSIGNMENTS = [
   {
+    id: 'delay-forecast', track: 'ai', title: '每天該追蹤哪些訂單', summary: '用三十天的合成訂單選模型，從驗證名單一路重播到交班。',
+    lessons: ['ml-prediction', 'ml-data-split', 'ml-threshold', 'ml-linear-tree', 'ml-validation', 'dl-mlp', 'dl-training', 'dl-inference'],
+    scenarios: ['delay-model-choice'],
+    steps: [
+      { title: '畫下時間切線', do: '到[時間驗證課](#/skill/ml-validation)展開「跨課作業用的訂單與模型」，在 Playground 開啟完整 Python。整份作業沿用這段程式與兩個種子。日序 1–18 訓練、19–24 驗證、25–30 保留，每日 50 單。', deliver: '日期、可用欄位與三組唯一 ID 數的對照。', check: ['三組分別有 900、300、300 張單，ID 兩兩無交集。', '成立時的距離與搭船旗標可送模型，延遲標籤只用於訓練或評分。'] },
+      { title: '第 26 週比較基準、線性與淺樹', do: '保持 phase 為 validation，門檻 0.30、每日 20 個名額。先預測常數分數會挑出哪些單，再執行並記錄 base、linear、tree 的結果。另到[門檻實驗室](#/lab/DelayThresholdLab)重播同分裁決。', deliver: '同一驗證期間的三行模型比較表。', check: ['列出各模型的門檻、漏報、誤報與實際追蹤量。', '把執行前的基準預測與輸出的名單數並列。'] },
+      { title: '第 28 週加入 MLP', do: '將 MLP 那列加入比較。用同一份程式印出的兩個錯分 ID 追查輸入、分數與派工結果。進入[模型取捨情境](#/scenario/delay-model-choice)，比較三個與六個名額時，成本如何改變採用理由。', deliver: '四模型的驗證表、兩個失敗案例與採用理由。', check: ['每個案例都標示日期、ID、分數與實際標籤。', '採用理由引用驗證差異及可負擔成本。'] },
+      { title: '第 30 週鎖定並重播', do: '鎖定特徵規格、種子、門檻、名額及同分取小 ID 規則，把 picked 設為採用模型，記錄設定後才將 phase 改為 test。只評估這個模型一次。', deliver: '一份保留期報告與接班用的重播規格。', check: ['附固定設定與單次保留期的追蹤、漏報及誤報數。', '任選一個錯分案例，從原始欄位追到入選或落選原因。'] },
+    ],
+    twist: '夜班名額由每天 20 筆減到 5 筆。先預測哪些單會落選，回到 validation 調整 slots 並比較；列出需另留的下一段獨立評估期，以及沿用舊測試集選門檻會如何影響估計。',
+  },
+  {
     id: 'vue-vite-upgrade', track: 'frontend', title: '升級 Vite 主版本的 PR',
     summary: '把門診前端從 Vite 6 升到 Vite 8：說明 lock 檔的差異，做乾淨安裝、型別檢查、production build 與預覽驗收，並重現一組本機會過、CI 會失敗的版本組合。',
     lessons: ['npm-packages', 'vite-basics', 'lint-typecheck', 'frontend-ci', 'browser-support', 'ai-review-diff'],

@@ -76,7 +76,7 @@ const blocks = {
     `| 選擇題 | ${quizCount}（每課 3 題，含程式碼判讀與情境題） |`,
     `| 設計情境 | ${scenarios.length}（${groupCounts}） |`,
     ...LIVE.filter((t) => STAGES.some((s) => s.track === t.id)).map((t) => `| ${t.title}的實作路線 | ${PROJECTS[t.id].title}：${STAGES.filter((s) => s.track === t.id).length} 個階段，每階段有說明與在瀏覽器裡跑的驗收題 |`),
-    '| 課綱 | `docs/CURRICULUM.md`（後端與 AI）：獨立盤點的技能樹、16 週主線課綱（含實作路線對照）、第 17–22 週延伸課綱、10 週的 Docker 到 Kubernetes 專題、驗收設計' + (fs.existsSync(path.join(root, 'docs/CURRICULUM-frontend.md')) ? '；`docs/CURRICULUM-frontend.md`（前端）' : '') + ' |',
+    '| 課綱 | `docs/CURRICULUM.md`（後端與 AI）：獨立盤點的技能樹、16 週主線課綱（含實作路線對照）、第 17–30 週延伸課綱、10 週的 Docker 到 Kubernetes 專題、驗收設計' + (fs.existsSync(path.join(root, 'docs/CURRICULUM-frontend.md')) ? '；`docs/CURRICULUM-frontend.md`（前端）' : '') + ' |',
   ].join('\n'),
 
   route: () => [
@@ -223,13 +223,13 @@ const weeksJs = [
 const oldWeeksJs = fs.existsSync(path.join(root, WEEKS_FILE)) ? read(WEEKS_FILE) : ''
 if (oldWeeksJs !== weeksJs) stale.push(WEEKS_FILE)
 
-const TREE = { language: 'A', web: 'B', data: 'C', auth: 'D', security: 'E', deploy: 'F', cicd: 'G', algo: 'H、I', devops: 'J', ai: 'K', knowledge: 'L' }
+const TREE = { language: 'A', web: 'B', data: 'C', auth: 'D', security: 'E', deploy: 'F', cicd: 'G', algo: 'H、I', devops: 'J', ai: 'K', knowledge: 'L', 'machine-learning': 'M', 'deep-learning': 'N' }
 // 這份課綱涵蓋的路線（tracks.js 的 curriculum 指向 docs/CURRICULUM.md 的路線）
 const TREE_DOMAINS = DOMAINS.filter((d) => TRACKS.find((t) => t.id === d.track)?.curriculum === 'docs/CURRICULUM.md')
 const trackTitle = (d) => TRACKS.find((t) => t.id === d.track).title
 let tree = `### 本站領域對照\n\n這份課綱涵蓋${[...new Set(TREE_DOMAINS.map(trackTitle))].join('與').replace(/(\p{Script=Han})([A-Za-z])/gu, '$1 $2').replace(/([A-Za-z])(\p{Script=Han})/gu, '$1 $2')}${/[A-Za-z]$/.test(TREE_DOMAINS.map(trackTitle).at(-1)) ? ' ' : ''}路線：${TREE_DOMAINS.length} 個領域、${TREE_DOMAINS.reduce((n, d) => n + d.skills.length, 0)} 堂課。主線領域 A–I 的技能與站上的課不是一對一（一堂課常涵蓋數個技能），下表是主要對應：\n\n| 本站領域 | 課數 | 技能樹 |\n|---|---|---|\n`
 for (const d of TREE_DOMAINS) tree += `| ${trackTitle(d)} ${displayNo(d)} ${d.title} | ${d.skills.length} | 領域 ${TREE[d.id] || '?'} |\n`
-for (const [id, letter] of [['devops', 'J'], ['ai', 'K'], ['knowledge', 'L']]) {
+for (const [id, letter] of [['devops', 'J'], ['ai', 'K'], ['knowledge', 'L'], ['machine-learning', 'M'], ['deep-learning', 'N']]) {
   const d = DOMAINS.find((x) => x.id === id)
   tree += `\n### 領域 ${letter}：${d.title}\n\n延伸領域，以本站的課為單位；子技能見各課頁面的檢查清單。標記是站上的難度（${Object.values(LEVELS).join(' / ')}）。\n\n`
   d.skills.forEach((k, i) => {

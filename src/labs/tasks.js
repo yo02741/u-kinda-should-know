@@ -5,6 +5,16 @@
 //   observe  哪個觀察會推翻猜測（一句，不寫答案）
 //   preset   選填：一組固定參數，帶人時大家共用
 export const LAB_TASKS = {
+  DelayThresholdLab: {
+    predict: '最低分數為 80，名額從 20 筆改成 5 筆，哪幾筆延遲還在名單？',
+    steps: ['最低分數設 80、每日名額設 20，抄下混淆矩陣。', '每日名額改成 5，對照入選編號與實際延遲。'],
+    observe: '比較兩次的 TP 和 FN，以及消失的命中編號。',
+  },
+  LearningRateLab: {
+    predict: '學習率 0.25 時，第一輪和第二輪的驗證誤差哪個小？',
+    steps: ['學習率選 0.25，把讀取 epoch 從 1 改成 2。', '切到 0.05，查看相同輪次的 MSE 與最佳輪次。'],
+    observe: '同一輪的兩個 MSE，和目前最低驗證誤差的快照位置。',
+  },
   SqlJoinLab: {
     predict: 'JOIN 換成「FULL 排除」之前，先寫下結果會留下哪幾位使用者、哪幾筆訂單；在 orders 點掉 Bob 的訂單 103 之後，結果會多一列還是少一列？',
     steps: ['JOIN 選「FULL 排除」，對照結果表和自己寫下的名單', '在 orders 表點掉 103 那一列，再記一次列數', '按「還原資料」，JOIN 換成「INNER」，再點掉 103'],

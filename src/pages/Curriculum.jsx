@@ -4,7 +4,7 @@ import { SCENARIOS, groupOf } from '../content/scenarios/index.js'
 import { TRACKS } from '../content/tracks.js'
 import { withTrack } from '../components/TrackFilter.jsx'
 
-/* 課綱頁：每條路線的課綱檔在 tracks.js 的 curriculum（後端與 AI 共用 docs/CURRICULUM.md：技能樹、16 週主線、6 週延伸、
+/* 課綱頁：每條路線的課綱檔在 tracks.js 的 curriculum（後端與 AI 共用 docs/CURRICULUM.md：技能樹、16 週主線、14 週延伸、
    Docker 到 Kubernetes 專題、驗收設計；前端是 docs/CURRICULUM-frontend.md）。#/curriculum?track=frontend 切換，沒帶時是後端。
    每週標題下掛本站對應該週的設計情境（scenario.week，限同一份課綱的路線）；?week=10 會捲到第 10 週。 */
 const FILES = import.meta.glob('../../docs/CURRICULUM*.md', { query: '?raw', import: 'default', eager: true })

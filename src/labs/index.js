@@ -5,6 +5,8 @@ import { lazy } from 'react'
 const modules = import.meta.glob('./*Lab.jsx')
 
 export const LAB_META = {
+  DelayThresholdLab: { title: '門檻與混淆矩陣', blurb: '調整分數與每日名額，逐筆追蹤命中和漏報。', skill: 'ml-threshold' },
+  LearningRateLab:   { title: '學習率與驗證曲線', blurb: '比較三個學習率與不同 epoch 的實際 MSE。', skill: 'dl-training' },
   SqlJoinLab:        { title: 'JOIN 七兄弟', blurb: '七種 JOIN 的文氏圖與結果表，以及少了一列時配對怎麼改變。', skill: 'sql-joins' },
   IndexLab:          { title: '索引為什麼快', blurb: '循序掃描與 B-tree 走訪並排，比較各要比對幾次。', skill: 'indexes' },
   DocVsRelLab:       { title: '表格 vs 文件', blurb: '同一份資料在正規化表格、嵌入文件、參照文件三種長相。', skill: 'mongodb' },
